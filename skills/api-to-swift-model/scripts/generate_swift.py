@@ -181,13 +181,17 @@ def merge_schema(a, b):
     if ta != tb:
         return {"type": "any", "nullable": True}
     if ta == "object":
-        keys = list(a.get("properties", {}).keys())
-        for key in b.get("properties", {}):
-            if key not in keys:
+        ap = a.get("properties", {})
+        bp = b.get("properties", {})
+        keys = list(ap.keys())
+        seen = set(keys)
+        for key in bp:
+            if key not in seen:
                 keys.append(key)
+                seen.add(key)
         props = {}
         for key in keys:
-            props[key] = merge_schema(a.get("properties", {}).get(key), b.get("properties", {}).get(key))
+            props[key] = merge_schema(ap.get(key), bp.get(key))
         required = set(a.get("required", set())) & set(b.get("required", set()))
         required = {k for k in required if k in a["properties"] and k in b["properties"]
                     and not a["properties"][k].get("nullable") and not b["properties"][k].get("nullable")}

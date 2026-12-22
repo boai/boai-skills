@@ -90,7 +90,32 @@ EXCLUDES=(
   ':(exclude,glob)DerivedData/**'
 )
 
+IDX_TMP="$(mktemp "${TMPDIR:-/tmp}/collect-changes-idx.XXXXXX")"
+trap 'rm -f "$IDX_TMP"' EXIT
+
+# 用一次 `git diff --raw --numstat` 同时拿到文件状态与增删行数，
+# 从它重建 shortstat / name-status / name-only，避免对同一范围重复跑 git diff。
+shortstat_of() {
+  awk -F'\t' '
+    $0 !~ /^:/ {
+      files++; if ($1 != "-") ins += $1; if ($2 != "-") del += $2
+    }
+    END {
+      if (files > 0) {
+        printf " %d file%s changed", files, (files == 1 ? "" : "s")
+        if (ins > 0) printf ", %d insertion%s(+)", ins, (ins == 1 ? "" : "s")
+        if (del > 0) printf ", %d deletion%s(-)", del, (del == 1 ? "" : "s")
+        if (ins == 0 && del == 0) printf ", 0 insertions(+), 0 deletions(-)"
+        printf "\n"
+      }
+    }' "$1"
+}
+name_status_of() {
+  awk -F'\t' -v OFS='\t' '/^:/ { n = split($1, a, " "); $1 = a[n]; print }' "$1"
+}
+
 EMIT() {
+  git diff --raw --numstat "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" > "$IDX_TMP" 2>/dev/null || true
   echo "== 仓库 =="
   echo "$REPO_ROOT"
   echo
@@ -101,7 +126,7 @@ EMIT() {
   echo "$BASE..$TARGET"
   echo
   echo "== 变更统计 =="
-  git diff --shortstat "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null || true
+  shortstat_of "$IDX_TMP"
   echo
   echo "== 提交列表（含提交说明）=="
   git log --no-merges --pretty=format:'%h | %an | %ad | %s' --date=short "$BASE..$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} 2>/dev/null | head -200 || true
@@ -112,18 +137,18 @@ EMIT() {
   echo
   echo
   echo "== 文件变更 =="
-  git diff --name-status "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null || true
+  name_status_of "$IDX_TMP"
   echo
   echo "== 目录汇总 =="
-  git diff --name-only "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null \
+  awk -F'\t' '/^:/ { print $NF }' "$IDX_TMP" \
     | awk -F/ '{ if (NF >= 3) print $1"/"$2; else if (NF == 2) print $1; else print "(根目录)" }' \
     | sort | uniq -c | sort -rn || true
   echo
   echo "== 最近标签 =="
-  git describe --tags --abbrev=0 "$TARGET" 2>/dev/null || echo "（无标签）"
+  LATEST_TAG=$(git describe --tags --abbrev=0 "$TARGET" 2>/dev/null || true)
+  echo "${LATEST_TAG:-（无标签）}"
   echo
   echo "== 版本建议 =="
-  LATEST_TAG=$(git describe --tags --abbrev=0 "$TARGET" 2>/dev/null || true)
   if [[ -n "$LATEST_TAG" && "$LATEST_TAG" =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
     MAJOR=${BASH_REMATCH[1]}; MINOR=${BASH_REMATCH[2]}; PATCH=${BASH_REMATCH[3]}
     HAS_FEAT=$(git log --no-merges --pretty=%s "$BASE..$TARGET" 2>/dev/null | grep -cE '^feat(\(|[:：]|！|!)' || true)

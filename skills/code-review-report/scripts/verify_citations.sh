@@ -21,8 +21,11 @@ fi
 
 FAIL=0
 TOTAL=0
+LAST_FULL=""
+LAST_MAX=""
 
 # 匹配任意 路径.扩展名:行号 或 :起始-结束（不限定语言）
+# 引用已 sort -u，同一文件的引用必然相邻，按文件缓存 wc -l 结果避免重复读文件
 while IFS= read -r ref; do
   [[ -n "$ref" ]] || continue
   FILE="${ref%:*}"
@@ -45,7 +48,11 @@ while IFS= read -r ref; do
     continue
   fi
 
-  MAX=$(wc -l < "$FULL" | tr -d ' ')
+  if [[ "$FULL" != "$LAST_FULL" ]]; then
+    LAST_FULL="$FULL"
+    LAST_MAX=$(wc -l < "$FULL" | tr -d ' ')
+  fi
+  MAX="$LAST_MAX"
   for LINE in "$START" "$END"; do
     if [[ "$LINE" =~ ^[0-9]+$ ]] && (( LINE == 0 || LINE > MAX )); then
       echo "❌ 行号越界: ${ref}（文件共 $MAX 行）"

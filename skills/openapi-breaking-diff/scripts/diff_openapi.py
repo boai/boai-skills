@@ -108,11 +108,24 @@ def clip(value, limit=160):
     return value
 
 
+_CANON_MEMO = {}
+_CANON_MEMO_MAX = 4096
+
+
 def canonical(value):
+    # 归一化后的 schema 节点会跨接口复用，缓存序列化结果避免每个接口重复 json.dumps
+    key = id(value)
+    hit = _CANON_MEMO.get(key)
+    if hit is not None and hit[0] is value:
+        return hit[1]
     try:
-        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+        text = json.dumps(value, ensure_ascii=False, sort_keys=True)
     except (TypeError, ValueError):
-        return str(value)
+        text = str(value)
+    if len(_CANON_MEMO) >= _CANON_MEMO_MAX:
+        _CANON_MEMO.clear()
+    _CANON_MEMO[key] = (value, text)
+    return text
 
 
 def load_spec_file(path):
@@ -140,7 +153,8 @@ def load_spec_file(path):
                 "请安装 PyYAML（python3 -m pip install --user pyyaml）或把文档另存为 JSON。" % parse_err
             )
         try:
-            doc = yaml.safe_load(text)
+            loader = getattr(yaml, "CSafeLoader", None) or yaml.SafeLoader  # 有 libyaml 时快数倍
+            doc = yaml.load(text, Loader=loader)
         except Exception as exc:  # noqa: BLE001
             raise SpecError("无法解析为 JSON 或 YAML：%s；YAML: %s" % (parse_err, exc))
     if not isinstance(doc, dict):
@@ -172,7 +186,12 @@ def merge_norm(a, b):
             out["required"] = req
         elif k == "enum":
             if isinstance(out.get("enum"), list) and isinstance(v, list):
-                out["enum"] = [x for x in out["enum"] if x in v]
+                try:
+                    allowed = set(v)
+                except TypeError:
+                    out["enum"] = [x for x in out["enum"] if x in v]
+                else:
+                    out["enum"] = [x for x in out["enum"] if x in allowed]
             else:
                 out["enum"] = v
         elif k in ("oneOf", "anyOf"):
@@ -229,7 +248,12 @@ def merge_override(base, extra):
             out.setdefault("type", "object")
         elif k == "enum":
             if isinstance(out.get("enum"), list) and isinstance(v, list):
-                out["enum"] = [x for x in out["enum"] if x in v]
+                try:
+                    allowed = set(v)
+                except TypeError:
+                    out["enum"] = [x for x in out["enum"] if x in v]
+                else:
+                    out["enum"] = [x for x in out["enum"] if x in allowed]
             else:
                 out["enum"] = v
         else:
@@ -634,6 +658,18 @@ def _constraint_tightened(old, new):
     return tightened
 
 
+def _enum_diff(old_enum, new_enum):
+    """返回 (removed, added)，保持原列表顺序；值可哈希时用 set 把 O(n·m) 降到 O(n+m)。"""
+    try:
+        new_set = set(new_enum)
+        old_set = set(old_enum)
+    except TypeError:  # 含 dict/list 等不可哈希枚举值时退回线性查找
+        return ([v for v in old_enum if v not in new_enum],
+                [v for v in new_enum if v not in old_enum])
+    return ([v for v in old_enum if v not in new_set],
+            [v for v in new_enum if v not in old_set])
+
+
 def diff_schema(old, new, direction, scope, method, path, loc, changes, depth=0, visited=None):
     """递归比较两个规范化 schema。direction: request/response；scope: param/request/response。"""
     if depth > MAX_DEPTH:
@@ -692,26 +728,31 @@ def diff_schema(old, new, direction, scope, method, path, loc, changes, depth=0,
     old_enum = old.get("enum") if isinstance(old.get("enum"), list) else None
     new_enum = new.get("enum") if isinstance(new.get("enum"), list) else None
     if old_enum is not None and new_enum is not None:
-        removed = [v for v in old_enum if v not in new_enum]
-        added = [v for v in new_enum if v not in old_enum]
-        if removed:
-            if direction == "request":
-                emit(changes, "breaking", "enum_value_removed", method, path, loc,
-                     "枚举值被移除：%s" % clip(removed, 120),
-                     before=clip(old_enum), after=clip(new_enum))
-            else:
-                emit(changes, "nonbreaking", "enum_value_removed_response", method, path, loc,
-                     "响应枚举移除值：%s" % clip(removed, 120),
-                     before=clip(old_enum), after=clip(new_enum))
-        if added:
-            if direction == "request":
-                emit(changes, "nonbreaking", "enum_value_added", method, path, loc,
-                     "枚举新增值：%s" % clip(added, 120),
-                     before=clip(old_enum), after=clip(new_enum))
-            else:
-                emit(changes, "warning", "enum_value_added_response", method, path, loc,
-                     "响应枚举新增值：%s" % clip(added, 120),
-                     before=clip(old_enum), after=clip(new_enum))
+        if old_enum != new_enum:
+            removed, added = _enum_diff(old_enum, new_enum)
+            if removed or added:
+                old_s = clip(old_enum)
+                new_s = clip(new_enum)
+            if removed:
+                removed_s = clip(removed, 120)
+                if direction == "request":
+                    emit(changes, "breaking", "enum_value_removed", method, path, loc,
+                         "枚举值被移除：%s" % removed_s,
+                         before=old_s, after=new_s)
+                else:
+                    emit(changes, "nonbreaking", "enum_value_removed_response", method, path, loc,
+                         "响应枚举移除值：%s" % removed_s,
+                         before=old_s, after=new_s)
+            if added:
+                added_s = clip(added, 120)
+                if direction == "request":
+                    emit(changes, "nonbreaking", "enum_value_added", method, path, loc,
+                         "枚举新增值：%s" % added_s,
+                         before=old_s, after=new_s)
+                else:
+                    emit(changes, "warning", "enum_value_added_response", method, path, loc,
+                         "响应枚举新增值：%s" % added_s,
+                         before=old_s, after=new_s)
     elif old_enum is None and new_enum is not None:
         emit(changes, "warning", "constraint_tightened", method, path, loc,
              "新增枚举约束：%s" % clip(new_enum, 120),

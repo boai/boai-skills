@@ -1,7 +1,7 @@
 ---
 name: code-review-report
 description: 生成结构化代码评审报告。读取 Git 分支差异，或用户粘贴的 diff / 代码片段，按「阻断 / 严重 / 建议 / 好评」分级，输出带 文件:行号 的 Markdown 评审记录。当用户说「帮我评审这个分支」「审一下这次改动」「code review」「看看这段代码有没有问题」「生成评审报告」「merge 前检查」「上线前把关」时使用。适用于任何语言的仓库（Swift/iOS、Java/Kotlin、TypeScript/JavaScript、Python、Go 等），也适用于单个文件或代码片段。
-version: 1.0.0
+version: 1.0.1
 triggers:
   - 代码评审
   - code review

@@ -1,7 +1,7 @@
 ---
 name: openapi-breaking-diff
 description: 对比两个版本的 OpenAPI 3.x / Swagger 2.0 接口文档，自动识别破坏性变更（接口删除、必填参数/字段新增、字段删除或类型变化、必填性/可空性变化、枚举值移除、响应移除等）、警告与兼容变更，输出带位置、变更前后值和客户端迁移建议的 Markdown 报告与 JSON，支持 --fail-on-breaking 接入 CI。当用户说「接口变了」「后端升级了接口」「OpenAPI 对比」「接口兼容性」「破坏性变更」「Swagger diff」「契约对比」「这次接口改动影响客户端吗」时使用。适用于 App / Web / 后端联调与接口治理。
-version: 1.0.0
+version: 1.0.1
 triggers:
   - 接口对比
   - 破坏性变更

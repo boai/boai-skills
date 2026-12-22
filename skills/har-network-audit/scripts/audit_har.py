@@ -25,6 +25,7 @@ HAR 网络抓包体检（har-network-audit）
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import math
 import os
@@ -59,7 +60,9 @@ SENSITIVE_HEADER_NAMES = {
     "x-id-token", "x-refresh-token",
 }
 
-PII_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# 负向后顾：只允许从连续字符合法的「串首」开始匹配，避免无 @ 的长串（base64/hex/URL-safe）
+# 在每个起始位置反复回溯导致 O(L²) 退化；匹配结果与不加后顾完全一致。
+PII_EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PII_PHONE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
 PII_IDCARD_RE = re.compile(r"(?<!\d)\d{17}[\dXx](?!\d)")
 JWT_RE = re.compile(r"eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{3,}")
@@ -134,6 +137,7 @@ def scrub_free_text(text):
     return s[:200]
 
 
+@functools.lru_cache(maxsize=8192)
 def is_sensitive_key(key):
     if not isinstance(key, str) or not key:
         return False

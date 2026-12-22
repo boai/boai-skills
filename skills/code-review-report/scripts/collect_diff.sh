@@ -125,9 +125,32 @@ EXCLUDES=(
 )
 
 DIFF_TMP="$(mktemp "${TMPDIR:-/tmp}/collect-diff.XXXXXX")"
-trap 'rm -f "$DIFF_TMP"' EXIT
+IDX_TMP="$(mktemp "${TMPDIR:-/tmp}/collect-diff-idx.XXXXXX")"
+trap 'rm -f "$DIFF_TMP" "$IDX_TMP"' EXIT
+
+# 用一次 `git diff --raw --numstat` 同时拿到文件状态与增删行数，
+# 从它重建 shortstat / name-status，避免对同一范围重复跑 git diff。
+shortstat_of() {
+  awk -F'\t' '
+    $0 !~ /^:/ {
+      files++; if ($1 != "-") ins += $1; if ($2 != "-") del += $2
+    }
+    END {
+      if (files > 0) {
+        printf " %d file%s changed", files, (files == 1 ? "" : "s")
+        if (ins > 0) printf ", %d insertion%s(+)", ins, (ins == 1 ? "" : "s")
+        if (del > 0) printf ", %d deletion%s(-)", del, (del == 1 ? "" : "s")
+        if (ins == 0 && del == 0) printf ", 0 insertions(+), 0 deletions(-)"
+        printf "\n"
+      }
+    }' "$1"
+}
+name_status_of() {
+  awk -F'\t' -v OFS='\t' '/^:/ { n = split($1, a, " "); $1 = a[n]; print }' "$1"
+}
 
 EMIT() {
+  git diff --raw --numstat "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" > "$IDX_TMP" 2>/dev/null || true
   echo "== 仓库 =="
   echo "$REPO_ROOT"
   echo
@@ -135,14 +158,14 @@ EMIT() {
   echo "$BASE...$TARGET"
   echo
   echo "== 变更统计 =="
-  git diff --shortstat "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null || true
+  shortstat_of "$IDX_TMP"
   echo
   echo "== 提交列表 =="
   git log --no-merges --pretty=format:'%h | %an | %ad | %s' --date=short "$BASE..$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} 2>/dev/null | head -200 || true
   echo
   echo
   echo "== 变更文件 =="
-  git diff --name-status "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null || true
+  name_status_of "$IDX_TMP"
   echo
   echo "== Diff =="
 

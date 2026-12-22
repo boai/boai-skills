@@ -1,7 +1,7 @@
 ---
 name: xcode-build-doctor
 description: 解析 Xcode / xcodebuild 构建日志，自动区分根因错误与级联失败、去重合并多架构重复报错、识别签名/依赖/链接/架构/资源等 16 类问题并给出修复建议，输出可归档的诊断报告。当用户说「构建失败」「编译报错」「xcodebuild 报错」「看下这个构建日志」「BUILD FAILED 怎么回事」「签名报错」「No such module」「Undefined symbols」「模拟器找不到」时使用。适用于 iOS / macOS / visionOS 的 Xcode 工程及 CI 构建日志。
-version: 1.0.0
+version: 1.0.1
 triggers:
   - 构建失败
   - 编译报错

@@ -1,7 +1,7 @@
 ---
 name: app-size-audit
 description: 体检 iOS IPA / Android APK / .app / .xcarchive / 目录的包体积：按分类拆解构成、找出 Top 大文件与重复文件、识别调试符号残留/大图/多 ABI 等可优化项、对比两个版本的变化并支持体积预算卡口，输出 Markdown 体检报告与 JSON。当用户说「包体积」「IPA 多大」「APK 瘦身」「安装包太大」「体积分析」「哪个文件占空间」「版本对比体积」「app size」「包体优化」时使用。适用于 iOS、Android 客户端与跨端团队。
-version: 1.0.0
+version: 1.0.1
 triggers:
   - 包体积
   - 安装包大小

@@ -1,7 +1,7 @@
 ---
 name: har-network-audit
 description: 解析 Charles / Proxyman / Chrome DevTools / Safari 导出的 HAR 抓包文件，自动找出错误请求、慢请求（含 TTFB）、重复调用、大响应未压缩、静态资源缓存缺失和明文 HTTP，并对 URL 中的敏感参数、请求头、请求体字段和响应体中的疑似个人信息做脱敏审计，输出带优先级的 Markdown 报告与 JSON。当用户说「分析 HAR」「抓包分析」「接口慢」「网络请求体检」「看下这个抓包」「为什么请求这么慢」「重复请求」「抓包脱敏」「接口安全审计」时使用。适用于 App、Web、后端联调与测试。
-version: 1.0.0
+version: 1.0.1
 triggers:
   - HAR
   - 抓包分析

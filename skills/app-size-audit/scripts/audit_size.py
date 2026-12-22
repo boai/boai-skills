@@ -108,10 +108,12 @@ def pct(part, total):
     return "%.1f%%" % (part * 100.0 / total)
 
 
+_SAFE_NAME_TABLE = str.maketrans({c: "?" for c in range(32)} | {127: "?"})
+
+
 def safe_name(path):
     """清理不可打印字符，避免终端/报告注入；不做路径解析也不落盘。"""
-    cleaned = "".join(ch if (ord(ch) >= 32 and ch != "\x7f") else "?" for ch in str(path))
-    return cleaned[:300]
+    return str(path).translate(_SAFE_NAME_TABLE)[:300]
 
 
 def classify_ios(rel, exec_name):
@@ -271,20 +273,16 @@ def load_zip(path):
                         continue
                     cat, group = classify_ios(rel, exec_name)
                     display = "%s/%s" % (app_display, rel)
-                    root_candidates.append((rel, zi, display))
+                    root_candidates.append((rel, zi, display, cat, group))
                 else:
                     # Payload 之外的内容（如 SwiftSupport / Symbols）
                     rel = n
                     cat, group = "payload_extra", n.split("/", 1)[0]
                     display = n
-                    root_candidates.append((None, zi, display))
-            for rel, zi, display in root_candidates:
+                    root_candidates.append((None, zi, display, cat, group))
+            for rel, zi, display, cat, group in root_candidates:
                 size = max(0, int(zi.file_size))
                 comp = max(0, int(zi.compress_size))
-                if rel is not None:
-                    cat, group = classify_ios(rel, exec_name)
-                else:
-                    cat, group = "payload_extra", display.split("/", 1)[0]
                 entries.append(
                     {
                         "path": safe_name(display),

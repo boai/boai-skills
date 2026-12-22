@@ -1,6 +1,6 @@
 # 🧰 boai skills
 
-[![version](https://img.shields.io/badge/version-1.8.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-1.8.1-blue.svg)](#版本)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS-silver.svg)](#)
@@ -122,37 +122,37 @@
 
 <!-- versions:start -->
 
-**对外发布版本：`1.8.0`** — 用户安装/更新时看到的版本，也是驱动更新的唯一版本号。
+**对外发布版本：`1.8.1`** — 用户安装/更新时看到的版本，也是驱动更新的唯一版本号。
 整包与全部技能条目共用它；发版时改它，用户下次自动收到更新。
 
 独立插件（拥有自己的 `plugin.json`，版本独立生效）：
 
 | 插件 | 版本 |
 | --- | --- |
-| `claude-token-tracker` | 1.0.1 |
+| `claude-token-tracker` | 1.0.2 |
 
 各技能内部版本（仅记录该技能自身迭代，**不影响用户看到的版本**）：
 
 | 技能 | 内部版本 |
 | --- | --- |
 | `360-cleaner` | 1.0.0 |
-| `api-to-swift-model` | 1.0.0 |
-| `app-size-audit` | 1.0.0 |
+| `api-to-swift-model` | 1.0.1 |
+| `app-size-audit` | 1.0.1 |
 | `boai-article-writer` | 2.3.0 |
 | `boai-city-food` | 1.0.0 |
 | `boai-film-review` | 2.4.0 |
 | `boai-travel-guide` | 1.0.0 |
-| `code-review-report` | 1.0.0 |
-| `har-network-audit` | 1.0.0 |
+| `code-review-report` | 1.0.1 |
+| `har-network-audit` | 1.0.1 |
 | `ios-localization-audit` | 1.0.0 |
 | `mac-wechat-anti-recall` | 1.0.0 |
 | `mac-wechat-dual-instance` | 1.0.0 |
-| `openapi-breaking-diff` | 1.0.0 |
+| `openapi-breaking-diff` | 1.0.1 |
 | `prd-to-testcases` | 1.0.0 |
-| `qa-release-note` | 1.0.0 |
+| `qa-release-note` | 1.0.1 |
 | `regression-checklist` | 1.0.0 |
 | `sogou-ad-killer` | 1.0.0 |
-| `xcode-build-doctor` | 1.0.0 |
+| `xcode-build-doctor` | 1.0.1 |
 
 <!-- versions:end -->
 

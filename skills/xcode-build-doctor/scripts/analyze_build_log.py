@@ -27,6 +27,7 @@ import os
 import re
 import sys
 from collections import Counter, OrderedDict
+from functools import lru_cache
 
 VERSION = "1.0.0"
 MAX_EVIDENCE = 300
@@ -233,8 +234,16 @@ SECRET_PATTERNS = [
 ]
 
 
+# SECRET_PATTERNS[1]（token/key/secret/password=...）匹配不到关键词时必然失败；
+# 纯 ASCII 文本先用子串快速判定，命中不了就跳过这条最贵的正则（输出完全一致）。
+_SECRET_KEYWORDS = ("token", "secret", "password", "passwd", "pwd", "apikey", "api_key", "api-key")
+
+
 def redact(text: str) -> str:
-    for pattern, repl in SECRET_PATTERNS:
+    ascii_low = text.lower() if text.isascii() else None
+    for i, (pattern, repl) in enumerate(SECRET_PATTERNS):
+        if i == 1 and ascii_low is not None and not any(k in ascii_low for k in _SECRET_KEYWORDS):
+            continue
         text = pattern.sub(repl, text)
     return text
 
@@ -246,6 +255,7 @@ def clip(text: str, limit: int = MAX_EVIDENCE) -> str:
     return text
 
 
+@lru_cache(maxsize=4096)
 def normalize_pattern(msg: str) -> str:
     s = redact(msg)
     s = re.sub(r"'[^']*'", "'…'", s)
@@ -390,7 +400,7 @@ class BuildLogAnalyzer:
         self._ignore_next_undefined_footer = False
 
     # ---------- entry helpers ----------
-    def _add_entry(self, store: OrderedDict, key, category, message, origin, file=None, line=None, col=None, extra=None):
+    def _add_entry(self, store: OrderedDict, key, category, message, origin, file=None, line=None, col=None, extra=None, pattern=None):
         self.seq += 1
         if key in store:
             entry = store[key]
@@ -410,7 +420,7 @@ class BuildLogAnalyzer:
         entry = {
             "category": category,
             "message": clip(message),
-            "pattern": normalize_pattern(message),
+            "pattern": pattern if pattern is not None else normalize_pattern(message),
             "count": 1,
             "first_seq": self.seq,
             "occurrences": [{"origin": origin, "file": file, "line": line, "col": col}],
@@ -434,20 +444,21 @@ class BuildLogAnalyzer:
         self.error_total_lines += 1
         if self.first_error_seq is None:
             self.first_error_seq = self.seq + 1
-        key = dedupe_key or (category, file, line, col, normalize_pattern(message))
+        norm = normalize_pattern(message)
+        key = dedupe_key or (category, file, line, col, norm)
         created = self._add_entry(
-            self.errors, key, category, message, origin, file, line, col, extra
+            self.errors, key, category, message, origin, file, line, col, extra, pattern=norm
         )
         if created and len(self.errors) > MAX_ERROR_ENTRIES:
             self.errors.popitem(last=False)
             self.dropped_error_kinds += 1
-        self.error_patterns[normalize_pattern(message)] += 1
+        self.error_patterns[norm] += 1
 
     def add_warning(self, message, origin, file=None, line=None, col=None):
         self.warning_total_lines += 1
         norm = normalize_pattern(message)
         key = (file, line, norm)
-        created = self._add_entry(self.warnings, key, "warning", message, origin, file, line, col)
+        created = self._add_entry(self.warnings, key, "warning", message, origin, file, line, col, pattern=norm)
         if created:
             if len(self.warnings) > MAX_WARNING_ENTRIES:
                 self.warnings.popitem(last=False)

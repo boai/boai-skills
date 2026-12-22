@@ -1,7 +1,7 @@
 ---
 name: api-to-swift-model
 description: 把 OpenAPI / Swagger 文档或 JSON 响应样本转换成 Swift Codable 模型、Mock 数据和可选的 URLSession 请求骨架，自动处理 snake_case、可选性、枚举和嵌套类型，并用 swiftc 做编译校验。当用户说「接口转模型」「JSON 转 Swift」「生成 Codable」「OpenAPI 生成模型」「Swagger 转 Swift」「写模型类」「Mock 数据」「联调准备」时使用。适用于 iOS / macOS 的 Swift 项目。
-version: 1.0.0
+version: 1.0.1
 triggers:
   - 接口转模型
   - JSON 转 Swift
