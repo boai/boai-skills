@@ -1,0 +1,19 @@
+/* 演示用车 App - 简体中文（虚构示例） */
+
+/* Home */
+"app.name" = "演示车辆";
+"tab.home" = "首页";
+"tab.home" = "主页";
+"tab.vehicle" = "我的爱车";
+"vehicle.remote.ac" = "";
+"trip.count" = "共 %d 个行程";
+"trip.distance" = "%2$@ 分钟 · %1$@ 公里";
+"profile.greeting" = "你好，%@";
+"common.confirm" = "确认";
+"common.cancel" = "Cancel";
+"common.ok" = "OK";
+"vehicle.status" = "车辆状态";
+"vehicle.battery" = "电量 %@%%";
+"owner.member" = "会员等级";
+"settings.title" = "设置";
+"legacy.oldKey" = "旧版文案";

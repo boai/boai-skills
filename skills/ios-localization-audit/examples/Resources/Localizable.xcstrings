@@ -1,0 +1,61 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "home.greeting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Welcome, %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "欢迎，%@" } },
+        "ja": { "stringUnit": { "state": "needs_review", "value": "ようこそ、%@" } }
+      }
+    },
+    "trip.items": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": { "stringUnit": { "state": "translated", "value": "%d trip" } },
+              "other": { "stringUnit": { "state": "translated", "value": "%d trips" } }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": { "stringUnit": { "state": "translated", "value": "%d 个行程" } }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "one": { "stringUnit": { "state": "translated", "value": "%d 件" } }
+            }
+          }
+        }
+      }
+    },
+    "charging.estimate": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%1$@ min to %2$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "预计 %1$@ 分钟充满至 %2$@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "%1$d 分で %2$@ まで" } }
+      }
+    },
+    "settings.language": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Language" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "语言" } }
+      }
+    },
+    "vehicle.unlock": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unlock" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Unlock" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "ロック解除" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

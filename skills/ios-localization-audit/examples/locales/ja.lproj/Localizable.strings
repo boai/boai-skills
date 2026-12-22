@@ -1,0 +1,15 @@
+/* デモカーアプリ - 日本語（架空のサンプル） */
+
+"app.name" = "デモカー";
+"tab.home" = "ホーム";
+"tab.vehicle" = "マイカー";
+"vehicle.remote.ac" = "リモートエアコン";
+"trip.count" = "%d 件のトリップ";
+"trip.distance" = "%1$@ km・%2$@ 分";
+"profile.greeting" = "こんにちは、%d さん";
+"common.confirm" = "確認";
+"common.cancel" = "キャンセル";
+"common.ok" = "OK";
+"vehicle.status" = "Vehicle status";
+"vehicle.battery" = "バッテリー %d%%";
+"owner.member" = "会員ランク";

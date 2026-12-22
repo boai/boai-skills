@@ -1,6 +1,6 @@
 # 🧰 boai skills
 
-[![version](https://img.shields.io/badge/version-1.7.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-1.8.0-blue.svg)](#版本)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS-silver.svg)](#)
@@ -50,6 +50,11 @@
 | ✅ regression-checklist | `/plugin install regression-checklist@boai-skills` |
 | 🧪 prd-to-testcases | `/plugin install prd-to-testcases@boai-skills` |
 | 🧩 api-to-swift-model | `/plugin install api-to-swift-model@boai-skills` |
+| 🩺 xcode-build-doctor | `/plugin install xcode-build-doctor@boai-skills` |
+| 📦 app-size-audit | `/plugin install app-size-audit@boai-skills` |
+| 🌐 har-network-audit | `/plugin install har-network-audit@boai-skills` |
+| 🔀 openapi-breaking-diff | `/plugin install openapi-breaking-diff@boai-skills` |
+| 🌏 ios-localization-audit | `/plugin install ios-localization-audit@boai-skills` |
 
 装完执行 `/reload-plugins` 让当前会话立即生效（或重启 Claude Code）。要卸载或管理已装插件，打开 `/plugin` 面板即可。
 
@@ -89,6 +94,11 @@
 | ✅ **regression-checklist** | 回归测试清单生成器：改动文件 + 模块地图 → P0-P2 优先级、验证步骤和结果列的 Excel 清单 | `回归测试` `回归清单` `影响范围` `要回归什么` |
 | 🧪 **prd-to-testcases** | 需求文档转测试用例：PRD → 正常/异常/边界/权限/兼容五类用例 + 覆盖矩阵 + 待确认问题 | `测试用例` `需求转用例` `PRD 拆用例` `用例覆盖` |
 | 🧩 **api-to-swift-model** | 接口文档转 Swift 模型：OpenAPI/Swagger 或 JSON 样本 → Codable + Mock + 请求骨架 + 编译校验 | `接口转模型` `JSON 转 Swift` `生成 Codable` `OpenAPI` `Mock` |
+| 🩺 **xcode-build-doctor** | Xcode 构建日志医生：区分根因错误与级联失败、去重多架构报错、识别 16 类构建问题并给出修复建议，输出诊断报告 | `构建失败` `编译报错` `xcodebuild 报错` `构建日志` `签名报错` |
+| 📦 **app-size-audit** | 包体积体检：iOS IPA / Android APK / .app / .xcarchive 按分类拆解构成、找 Top 大文件与重复文件、优化项、版本对比与预算卡口 | `包体积` `IPA 多大` `APK 瘦身` `安装包太大` `体积分析` |
+| 🌐 **har-network-audit** | HAR 抓包审计：错误/慢请求/重复调用/大响应未压缩/缓存缺失/明文 HTTP，并对敏感参数与个人信息做脱敏审计 | `分析 HAR` `抓包分析` `接口慢` `网络请求体检` `抓包脱敏` |
+| 🔀 **openapi-breaking-diff** | OpenAPI 契约对比：识别接口删除、字段增删/类型变化、枚举移除等破坏性变更，给出位置与迁移建议，支持 CI 卡口 | `接口对比` `破坏性变更` `OpenAPI diff` `接口兼容性` `Swagger diff` |
+| 🌏 **ios-localization-audit** | iOS 多语言体检：缺失翻译、冗余 key、空文案、占位符不匹配、复数缺失、待复核状态，并可扫描 Swift 代码引用 | `多语言检查` `国际化检查` `漏翻译` `占位符不匹配` `xcstrings 检查` |
 
 ### 🪟 Windows
 
@@ -112,7 +122,7 @@
 
 <!-- versions:start -->
 
-**对外发布版本：`1.7.0`** — 用户安装/更新时看到的版本，也是驱动更新的唯一版本号。
+**对外发布版本：`1.8.0`** — 用户安装/更新时看到的版本，也是驱动更新的唯一版本号。
 整包与全部技能条目共用它；发版时改它，用户下次自动收到更新。
 
 独立插件（拥有自己的 `plugin.json`，版本独立生效）：
@@ -127,17 +137,22 @@
 | --- | --- |
 | `360-cleaner` | 1.0.0 |
 | `api-to-swift-model` | 1.0.0 |
+| `app-size-audit` | 1.0.0 |
 | `boai-article-writer` | 2.3.0 |
 | `boai-city-food` | 1.0.0 |
 | `boai-film-review` | 2.4.0 |
 | `boai-travel-guide` | 1.0.0 |
 | `code-review-report` | 1.0.0 |
+| `har-network-audit` | 1.0.0 |
+| `ios-localization-audit` | 1.0.0 |
 | `mac-wechat-anti-recall` | 1.0.0 |
 | `mac-wechat-dual-instance` | 1.0.0 |
+| `openapi-breaking-diff` | 1.0.0 |
 | `prd-to-testcases` | 1.0.0 |
 | `qa-release-note` | 1.0.0 |
 | `regression-checklist` | 1.0.0 |
 | `sogou-ad-killer` | 1.0.0 |
+| `xcode-build-doctor` | 1.0.0 |
 
 <!-- versions:end -->
 
@@ -170,7 +185,7 @@
 boai-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json      # 市场清单：整包 + 各技能/插件可单独安装
-│   └── plugin.json           # 整包 plugin 清单（13 个触发式技能）· **对外版本号在这里**
+│   └── plugin.json           # 整包 plugin 清单（18 个触发式技能）· **对外版本号在这里**
 ├── plugins/
 │   └── claude-token-tracker/ # 自动 token 统计（Stop hook 插件）
 │       ├── .claude-plugin/plugin.json
@@ -191,7 +206,12 @@ boai-skills/
 │   ├── qa-release-note/             # 提测说明生成
 │   ├── regression-checklist/        # 回归测试清单（模块地图 + Excel）
 │   ├── prd-to-testcases/            # 需求转测试用例
-│   └── api-to-swift-model/          # 接口转 Swift 模型
+│   ├── api-to-swift-model/          # 接口转 Swift 模型
+│   ├── xcode-build-doctor/          # Xcode 构建日志诊断
+│   ├── app-size-audit/              # iOS / Android 包体积体检
+│   ├── har-network-audit/           # HAR 抓包与脱敏审计
+│   ├── openapi-breaking-diff/       # OpenAPI 破坏性变更对比
+│   └── ios-localization-audit/      # iOS 多语言资源体检
 ├── scripts/                  # 维护脚本
 │   ├── sogou_ad_killer.ps1          # 搜狗去广告（Windows PowerShell）
 │   └── bump-version.sh              # 版本号工具（发版 / 内部技能版本 / README 同步）

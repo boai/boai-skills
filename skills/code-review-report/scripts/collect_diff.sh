@@ -124,6 +124,9 @@ EXCLUDES=(
   ':(exclude,glob)*.woff2'
 )
 
+DIFF_TMP="$(mktemp "${TMPDIR:-/tmp}/collect-diff.XXXXXX")"
+trap 'rm -f "$DIFF_TMP"' EXIT
+
 EMIT() {
   echo "== 仓库 =="
   echo "$REPO_ROOT"
@@ -142,18 +145,32 @@ EMIT() {
   git diff --name-status "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null || true
   echo
   echo "== Diff =="
-  DIFF=$(git diff "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" 2>/dev/null || true)
-  DIFF_LEN=${#DIFF}
-  if (( DIFF_LEN > MAX_CHARS )); then
-    echo "> ⚠️ 完整 diff 共 ${DIFF_LEN} 字符，以下为前 ${MAX_CHARS} 字符；报告需注明未覆盖部分。"
-    printf '%s' "$DIFF" | python3 -c 'import sys; n=int(sys.argv[1]); d=sys.stdin.read(); sys.stdout.write(d[:n])' "$MAX_CHARS"
+
+  # 流式写入临时文件，避免把整个 diff 读进 shell 变量（大仓库会耗尽内存）
+  if ! git diff "$BASE...$TARGET" -- ${PATHS[@]+"${PATHS[@]}"} "${EXCLUDES[@]}" > "$DIFF_TMP" 2>/dev/null; then
+    echo "（git diff 执行失败，请检查分支范围）"
+    return 0
+  fi
+
+  if ! grep -q '[^[:space:]]' "$DIFF_TMP"; then
+    echo "（空 diff：该范围没有可评审的改动，或全部被过滤）"
+    return 0
+  fi
+
+  DIFF_BYTES=$(wc -c < "$DIFF_TMP" | tr -d ' ')
+  if (( DIFF_BYTES > MAX_CHARS )); then
+    echo "> ⚠️ 完整 diff 共 ${DIFF_BYTES} 字节，以下为前 ${MAX_CHARS} 字符；报告需注明未覆盖部分。"
+    python3 - "$DIFF_TMP" "$MAX_CHARS" <<'PY'
+import sys
+path, limit = sys.argv[1], int(sys.argv[2])
+with open(path, "rb") as fh:
+    data = fh.read(limit * 4)  # UTF-8 单字符最多 4 字节，控制内存上限
+sys.stdout.write(data.decode("utf-8", errors="ignore")[:limit])
+PY
     echo
     echo "...（已截断）"
   else
-    printf '%s\n' "$DIFF"
-  fi
-  if [[ -z "${DIFF//[[:space:]]/}" ]]; then
-    echo "（空 diff：该范围没有可评审的改动，或全部被过滤）"
+    cat "$DIFF_TMP"
   fi
 }
 

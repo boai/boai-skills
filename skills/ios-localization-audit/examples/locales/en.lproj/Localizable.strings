@@ -1,0 +1,18 @@
+/* Demo Car App - Base (English) strings. Fictional demo data. */
+
+/* Home */
+"app.name" = "Demo Car";
+"tab.home" = "Home";
+"tab.vehicle" = "My Vehicle";
+"vehicle.remote.ac" = "Remote A/C";
+"trip.count" = "%d trips";
+"trip.distance" = "%1$@ km · %2$@ min";
+"profile.greeting" = "Hello, %@";
+"common.confirm" = "Confirm";
+"common.cancel" = "Cancel";
+"common.ok" = "OK";
+"vehicle.status" = "Vehicle status";
+"vehicle.battery" = "Battery %d%%";
+"owner.member" = "Member level";
+"empty.trips" = "No trips yet";
+"settings.title" = "Settings";

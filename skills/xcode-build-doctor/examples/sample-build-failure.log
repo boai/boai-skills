@@ -1,0 +1,57 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace DemoCarApp.xcworkspace -scheme DemoCarApp -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -configuration Debug build
+
+User defaults from command line:
+    IDEPackageSupportUseBuiltinSCM = YES
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  DemoKit: /Users/demo/DemoCarApp/Packages/DemoKit @ local
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+
+PrepareTargetDependencyGraph
+
+SwiftCompile normal arm64 Compiling\ DoorService.swift /Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift (in target 'DemoCarApp' from project 'DemoCarApp')
+/Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift:18:23: warning: variable 'unlockToken' was never used; consider replacing with '_' or removing it
+/Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift:24:23: error: cannot find 'DoorCommand' in scope
+/Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift:31:9: warning: 'keyWindow' was deprecated in iOS 15.0: Use a UIWindowScene's keyWindow instead
+/Users/demo/DemoCarApp/Sources/Vehicle/VehicleListView.swift:42:13: error: value of type 'VehicleSummary' has no member 'batteryLevel'
+/Users/demo/DemoCarApp/Sources/Vehicle/VehicleListView.swift:50:17: warning: unused result of call to 'fetchStatus()'
+
+CompileSwift normal arm64 /Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift
+SwiftCompile normal x86_64 Compiling\ DoorService.swift /Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift (in target 'DemoCarApp' from project 'DemoCarApp')
+/Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift:24:23: error: cannot find 'DoorCommand' in scope
+Command SwiftCompile failed with a nonzero exit code
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+
+SwiftDriver\ Compilation DemoCarApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DemoCarApp' from project 'DemoCarApp')
+Command SwiftCompile failed with a nonzero exit code
+Command CompileSwiftSources failed with a nonzero exit code
+
+Ld /Users/demo/Library/Developer/Xcode/DerivedData/DemoCarApp-abc/Build/Products/Debug-iphonesimulator/DemoCarApp.app/DemoCarApp normal (in target 'DemoCarApp' from project 'DemoCarApp')
+Undefined symbols for architecture arm64:
+  "_OBJC_CLASS_$_DemoSDKClient", referenced from:
+      objc-class-ref in DoorService.o
+  "_DemoSDKVersionString", referenced from:
+      -[DoorService sdkVersion] in DoorService.o
+ld: symbol(s) not found for architecture arm64
+
+error: Signing for "DemoCarApp" requires a development team. Select a development team in the Signing & Capabilities editor. (in target 'DemoCarApp' from project 'DemoCarApp')
+warning: Run script build phase 'Generate Build Info' will be run during every build because it does not specify any outputs.
+API_TOKEN=FAKE_SECRET_123456
+Command PhaseScriptExecution failed with a nonzero exit code
+Command CodeSign failed with a nonzero exit code
+
+The following build commands failed:
+	SwiftEmitModule normal arm64 Emitting\ module\ for\ DemoCarApp (in target 'DemoCarApp' from project 'DemoCarApp')
+	SwiftCompile normal arm64 Compiling\ DoorService.swift /Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift (in target 'DemoCarApp' from project 'DemoCarApp')
+	SwiftCompile normal x86_64 Compiling\ DoorService.swift /Users/demo/DemoCarApp/Sources/Vehicle/DoorService.swift (in target 'DemoCarApp' from project 'DemoCarApp')
+	Ld /Users/demo/Library/Developer/Xcode/DerivedData/DemoCarApp-abc/Build/Products/Debug-iphonesimulator/DemoCarApp.app/DemoCarApp normal (in target 'DemoCarApp' from project 'DemoCarApp')
+	PhaseScriptExecution Generate\ Build\ Info /Users/demo/DemoCarApp/Scripts/generate_info.sh (in target 'DemoCarApp' from project 'DemoCarApp')
+	CodeSign /Users/demo/Library/Developer/Xcode/DerivedData/DemoCarApp-abc/Build/Products/Debug-iphonesimulator/DemoCarApp.app (in target 'DemoCarApp' from project 'DemoCarApp')
+(6 failures)
+** BUILD FAILED **

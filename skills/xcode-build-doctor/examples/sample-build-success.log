@@ -1,0 +1,22 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace DemoCarApp.xcworkspace -scheme DemoCarApp -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -configuration Debug build
+
+Resolve Package Graph
+
+Resolved source packages:
+  DemoKit: /Users/demo/DemoCarApp/Packages/DemoKit @ local
+
+PrepareTargetDependencyGraph
+
+SwiftCompile normal arm64 Compiling\ VehicleListView.swift /Users/demo/DemoCarApp/Sources/Vehicle/VehicleListView.swift (in target 'DemoCarApp' from project 'DemoCarApp')
+/Users/demo/DemoCarApp/Sources/Vehicle/VehicleListView.swift:31:9: warning: 'keyWindow' was deprecated in iOS 15.0: Use a UIWindowScene's keyWindow instead
+/Users/demo/DemoCarApp/Sources/Vehicle/VehicleListView.swift:44:13: warning: immutable value 'batteryLevel' was never used; consider replacing with '_' or removing it
+/Users/demo/DemoCarApp/Sources/Network/APIClient.swift:88:21: warning: result of call to 'data(for:)' is unused
+ld: warning: ignoring duplicate libraries: '-lc++'
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/actool: warning: The app icon set "AppIcon" has 2 unassigned children.
+
+SwiftDriver\ Compilation DemoCarApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DemoCarApp' from project 'DemoCarApp')
+Command SwiftCompile succeeded with exit code 0
+Ld /Users/demo/Library/Developer/Xcode/DerivedData/DemoCarApp-abc/Build/Products/Debug-iphonesimulator/DemoCarApp.app/DemoCarApp normal (in target 'DemoCarApp' from project 'DemoCarApp')
+CodeSign /Users/demo/Library/Developer/Xcode/DerivedData/DemoCarApp-abc/Build/Products/Debug-iphonesimulator/DemoCarApp.app (in target 'DemoCarApp' from project 'DemoCarApp')
+** BUILD SUCCEEDED **

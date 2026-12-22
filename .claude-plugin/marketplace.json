@@ -22,9 +22,14 @@
         "code-review",
         "qa",
         "testing",
-        "swift"
+        "swift",
+        "xcode",
+        "ios",
+        "android",
+        "openapi",
+        "i18n"
       ],
-      "description": "全部技能一键安装（token 统计 / 文章撰写 / 影评 / 旅游攻略 / 城市美食 / 代码评审 / 提测说明 / 回归清单 / 需求转用例 / 接口转模型 / 搜狗去广告 / 360 清理 / 微信双开 / 微信防撤回）"
+      "description": "全部技能一键安装（token 统计 / 文章撰写 / 影评 / 旅游攻略 / 城市美食 / 代码评审 / 提测说明 / 回归清单 / 需求转用例 / 接口转模型 / Xcode 构建诊断 / 包体积体检 / HAR 抓包审计 / OpenAPI 契约对比 / iOS 多语言检查 / 搜狗去广告 / 360 清理 / 微信双开 / 微信防撤回）"
     },
     {
       "name": "claude-token-tracker",
@@ -126,6 +131,67 @@
         "mock"
       ],
       "description": "接口文档转 Swift 模型：OpenAPI/Swagger 或 JSON 样本 → Codable 模型 + Mock + 请求骨架 + 编译校验"
+    },
+    {
+      "name": "xcode-build-doctor",
+      "source": "./",
+      "category": "development",
+      "tags": [
+        "xcode",
+        "xcodebuild",
+        "ios",
+        "build-log"
+      ],
+      "description": "Xcode 构建日志医生：解析 xcodebuild 日志，区分根因错误与级联失败、去重多架构报错，识别 16 类构建问题并给出修复建议"
+    },
+    {
+      "name": "app-size-audit",
+      "source": "./",
+      "category": "development",
+      "tags": [
+        "app-size",
+        "ipa",
+        "apk",
+        "ios",
+        "android"
+      ],
+      "description": "包体积体检：iOS IPA / Android APK / .app / .xcarchive 按分类拆解构成、找 Top 大文件与重复文件、优化项、版本对比与预算卡口"
+    },
+    {
+      "name": "har-network-audit",
+      "source": "./",
+      "category": "development",
+      "tags": [
+        "har",
+        "network",
+        "performance",
+        "security"
+      ],
+      "description": "HAR 抓包审计：找出错误/慢请求/重复调用/大响应未压缩/缓存缺失/明文 HTTP，并对敏感参数与个人信息脱敏审计，输出分级报告"
+    },
+    {
+      "name": "openapi-breaking-diff",
+      "source": "./",
+      "category": "development",
+      "tags": [
+        "openapi",
+        "swagger",
+        "breaking-change",
+        "ci"
+      ],
+      "description": "OpenAPI 契约对比：识别接口删除、字段增删/类型变化、枚举移除等破坏性变更，给出位置与客户端迁移建议，支持 CI 卡口"
+    },
+    {
+      "name": "ios-localization-audit",
+      "source": "./",
+      "category": "development",
+      "tags": [
+        "ios",
+        "localization",
+        "i18n",
+        "xcstrings"
+      ],
+      "description": "iOS 多语言体检：检出缺失翻译、冗余 key、空文案、占位符不匹配、复数缺失与待复核状态，并可扫描 Swift 代码引用的 key"
     }
   ]
 }
