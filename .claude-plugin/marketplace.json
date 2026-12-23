@@ -29,17 +29,12 @@
         "openapi",
         "i18n"
       ],
-      "description": "全部技能一键安装（token 统计 / 文章撰写 / 影评 / 旅游攻略 / 城市美食 / 代码评审 / 提测说明 / 回归清单 / 需求转用例 / 接口转模型 / Xcode 构建诊断 / 包体积体检 / HAR 抓包审计 / OpenAPI 契约对比 / iOS 多语言检查 / 搜狗去广告 / 360 清理 / 微信双开 / 微信防撤回）"
+      "description": "全部技能一键安装（token 统计 / 影评 / 旅游攻略 / 城市美食 / 代码评审 / 提测说明 / 回归清单 / 需求转用例 / 接口转模型 / Xcode 构建诊断 / 包体积体检 / HAR 抓包审计 / OpenAPI 契约对比 / iOS 多语言检查 / 搜狗去广告 / 360 清理 / 微信双开 / 微信防撤回）"
     },
     {
       "name": "claude-token-tracker",
       "source": "./plugins/claude-token-tracker",
       "description": "每轮回答结束自动显示 token 用量统计（当前对话/今日/本月/历史），无需触发词，重启后自动生效"
-    },
-    {
-      "name": "boai-article-writer",
-      "source": "./",
-      "description": "微信公众号文章全流程：选题调研→文章撰写→配图→封面设计→发布检查"
     },
     {
       "name": "boai-film-review",

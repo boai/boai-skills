@@ -1,6 +1,6 @@
 # 🧰 boai skills
 
-[![version](https://img.shields.io/badge/version-1.8.1-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-1.8.2-blue.svg)](#版本)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS-silver.svg)](#)
@@ -37,7 +37,6 @@
 
 | 技能 | 安装命令 |
 |------|----------|
-| 📝 boai-article-writer | `/plugin install boai-article-writer@boai-skills` |
 | 🎬 boai-film-review | `/plugin install boai-film-review@boai-skills` |
 | ✈️ boai-travel-guide | `/plugin install boai-travel-guide@boai-skills` |
 | 🍜 boai-city-food | `/plugin install boai-city-food@boai-skills` |
@@ -70,7 +69,6 @@
 
 | 技能 | 说明 | 触发词 |
 |------|------|--------|
-| 📝 **boai-article-writer** | 微信公众号文章全流程：选题调研→文章撰写→配图→封面设计→发布检查 | `写文章` `公众号文章` `写一篇文章` |
 | 🎬 **boai-film-review** | 公众号"博爱光影"影评全流程：选题调研→分类归档→撰写→配图→封面设计→发布检查 | `写影评` `公众号影评` `博爱光影` |
 
 ### ✈️ 出行（技能，提到触发词时启用）
@@ -122,7 +120,7 @@
 
 <!-- versions:start -->
 
-**对外发布版本：`1.8.1`** — 用户安装/更新时看到的版本，也是驱动更新的唯一版本号。
+**对外发布版本：`1.8.2`** — 用户安装/更新时看到的版本，也是驱动更新的唯一版本号。
 整包与全部技能条目共用它；发版时改它，用户下次自动收到更新。
 
 独立插件（拥有自己的 `plugin.json`，版本独立生效）：
@@ -138,7 +136,6 @@
 | `360-cleaner` | 1.0.0 |
 | `api-to-swift-model` | 1.0.1 |
 | `app-size-audit` | 1.0.1 |
-| `boai-article-writer` | 2.3.0 |
 | `boai-city-food` | 1.0.0 |
 | `boai-film-review` | 2.4.0 |
 | `boai-travel-guide` | 1.0.0 |
@@ -185,14 +182,13 @@
 boai-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json      # 市场清单：整包 + 各技能/插件可单独安装
-│   └── plugin.json           # 整包 plugin 清单（18 个触发式技能）· **对外版本号在这里**
+│   └── plugin.json           # 整包 plugin 清单（17 个触发式技能）· **对外版本号在这里**
 ├── plugins/
 │   └── claude-token-tracker/ # 自动 token 统计（Stop hook 插件）
 │       ├── .claude-plugin/plugin.json
 │       ├── hooks/hooks.json
 │       └── scripts/token-usage-summary.py
 ├── skills/                   # 触发式技能
-│   ├── boai-article-writer/SKILL.md
 │   ├── boai-film-review/SKILL.md
 │   ├── boai-travel-guide/
 │   │   ├── SKILL.md
